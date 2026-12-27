@@ -1,0 +1,15 @@
+# Nibble
+
+A daily spending allowance app with a pet hamster. Enter the money you have and the date you get more; Nibble shows how much is safe to spend today. The UI is in Indonesian.
+
+- Today's allowance after unpaid bills and savings, with a preview before you buy
+- History, categories and a saving streak
+- A hamster to pet and feed, daily quests, a shop, a catch-the-seeds mini game
+- Data stays on the device (no account, no server)
+
+## Android app
+`Nibble.apk` works offline and adds a daily reminder. Build it with `KEYSTORE=/path/key.keystore KEYSTORE_PASS=... android/build.sh`.
+
+Serve the folder (or open `index.html`) to run the web version. Test the logic with `node --test`.
+
+Built with AI assistance (Claude).
