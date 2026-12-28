@@ -8,7 +8,7 @@
 <meta property="og:title" content="Nibble">
 <meta property="og:description" content="Jatah jajan harian, ditemani hamster.">
 <meta name="theme-color" content="#6c6cf0">
-<link rel="icon" href="icon.svg">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap">
@@ -56,10 +56,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .say::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;background:var(--card);rotate:45deg;translate:-50%}
 .amount{font:700 clamp(40px,13vw,54px)/1.1 var(--d);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .lbl{font-size:13px;opacity:.9}
-@keyframes breathe{50%{transform:scale(1.025,.98)}}#ham{animation:breathe 2.8s ease-in-out infinite;transform-origin:125px 195px}
+@keyframes breathe{50%{transform:scale(1.025,.98)}}#ham{animation:breathe 2.8s ease-in-out infinite;transform-origin:195px 350px}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes chomp{20%,60%{transform:scale(1.09,.9)}40%,80%{transform:scale(.95,1.06)}}#ham.chomp{animation:chomp .8s}
-.seed{position:absolute;left:50%;top:14%;width:16px;height:22px;background:var(--sun);border:3px solid #7a4d12;border-radius:50% 50% 45% 45%;animation:drop .7s ease-in forwards;z-index:2}
+.seed{position:absolute;left:50%;top:14%;width:20px;height:28px;background:url(img/sprite-seed.webp) center/contain no-repeat;animation:drop .7s ease-in forwards;z-index:2}
 @keyframes drop{from{translate:var(--x) -10px;rotate:0deg}to{translate:-8px 130px;rotate:300deg;opacity:.2}}
 .view{display:grid;gap:14px;padding-top:14px}
 .card{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:10px;min-width:0;box-shadow:0 4px 0 var(--line)}
@@ -100,8 +100,8 @@ nav button{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--
 #feed{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:42px;width:62px;height:62px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 5px 0 #0003;display:grid;justify-items:center;align-content:center;font:700 11px var(--d);z-index:2}
 .card{box-shadow:0 10px 24px -16px #2a1f7a88,0 3px 0 var(--line)}
 .money{border-radius:28px}
-.shut{opacity:0}.bliss .shut{opacity:1}.bliss .eye{visibility:hidden}.eye{transform-box:fill-box}
-.wheel{transform-origin:54px 266px!important}.wheel.fast{animation-duration:.5s!important}
+@keyframes wink{0%,95.500%,98.500%,100%{opacity:0}96%,98%{opacity:1}}.shut{opacity:0;animation:wink 4.5s infinite}.bliss .shut{opacity:1;animation:none}.brand h1 img{display:block;height:34px;width:auto}#setup .brand h1 img{height:44px}.ic3{height:30px;width:auto}.pill .ic3{height:16px}
+.wheel{transform-box:fill-box;transform-origin:center!important}.wheel.fast{animation-duration:.5s!important}
 @keyframes twinkle{50%{opacity:.45}}.twinkle{animation:twinkle 1.8s ease-in-out infinite}
 @keyframes drift{50%{transform:translateX(12px)}}.cloud{animation:drift 9s ease-in-out infinite}
 .seed.fly{left:86%;top:76%;width:22px;height:30px;animation:fly .55s ease-in forwards}
@@ -111,7 +111,7 @@ nav button{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--
 #quests li .tick{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;flex:none;font-weight:800;color:#fff}
 #quests li.done .tick{background:var(--mint);border-color:var(--mint)}#quests li.done .who{opacity:.55;text-decoration:line-through}
 .purse b{font:700 34px var(--d);color:var(--sky2)}
-.shop{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important}.shop button.lock{opacity:1!important}.shop button.lock svg{filter:grayscale(.6);opacity:.65}.shop svg{width:52px!important;height:44px!important}.shop small{color:var(--soft)}
+.shop{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important}.shop button.lock{opacity:1!important}.shop button.lock svg{filter:grayscale(.6);opacity:.65}.shop svg{width:64px!important;height:52px!important}.shop small{color:var(--soft)}
 .pills{gap:5px!important}#app .pill{padding:6px 9px;font-size:12px}
 #play{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:114px;width:62px;height:62px;border-radius:22px;background:var(--sun);color:#1d1b45;box-shadow:0 5px 0 #0003;display:grid;justify-items:center;align-content:center;font:700 11px var(--d);z-index:2}
 #game{position:fixed;inset:0;z-index:5;background:#5b4fc4;max-width:440px;margin:auto}#cv{width:100%;height:100%;display:block;touch-action:none}
@@ -157,7 +157,7 @@ details summary{font:700 16px var(--d);cursor:pointer}details p{margin-top:8px;f
 <div id="wrap">
 
 <section id="setup" hidden>
-  <div class="stage pad"><div class="brand"><h1>nibble</h1></div><div class="scene" id="setupArt"></div><div class="say">Halo! Aku bantu uangmu awet sampai uang berikutnya.</div></div>
+  <div class="stage pad"><div class="brand"><h1><img src="img/word.webp" alt="nibble"></h1></div><div class="scene" id="setupArt"></div><div class="say">Halo! Aku bantu uangmu awet sampai uang berikutnya.</div></div>
   <div class="pad"><form class="card" id="setupForm">
     <h2 id="setupTitle">Kenalan dulu</h2>
     <label>Uang kamu sekarang <span>Dompet, rekening, dan e-wallet digabung</span><input id="sBal" placeholder="contoh: 600rb" autocomplete="off"></label>
@@ -176,10 +176,10 @@ details summary{font:700 16px var(--d);cursor:pointer}details p{margin-top:8px;f
   <section id="v-home">
     <div class="stage" id="stage">
       <div class="scene" id="scene"></div>
-      <div class="brand pad"><h1>nibble</h1><span class="pills"><button class="pill" id="seedPill" type="button"></button><span class="pill" id="streakPill"></span></span></div>
+      <div class="brand pad"><h1><img src="img/word.webp" alt="nibble"></h1><span class="pills"><button class="pill" id="seedPill" type="button"></button><span class="pill" id="streakPill"></span></span></div>
       <div class="love pad"><span class="pill">Lv <b id="lv"></b><i><i id="lvbar"></i></i></span></div>
       <button id="play" type="button" class="press"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M8 10v5M5.500 12.500h5"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="14" r=".8"/></svg><span>Main</span></button>
-      <button id="feed" type="button" class="press"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2q10 6 5 17q-5 6-10 0q-5-11 5-17z" fill="url(#seedg)" stroke="#9a5320" stroke-width="1.6"/></svg><span>Suapin</span></button>
+      <button id="feed" type="button" class="press"><img class="ic3" src="img/sprite-seed.webp" alt=""><span>Suapin</span></button>
     </div>
     <div class="pad"><div class="card money" id="money">
       <div class="say" id="say"></div>
@@ -287,42 +287,18 @@ const CATS={makan:['Makan','#ffb38a','<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 
   belanja:['Belanja','#f7a8d8','<path d="M5 8h14l-1 12H6zM9 10V7a3 3 0 0 1 6 0v3"/>'],
   lain:['Lainnya','#c9c5ff','<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>']};
 const icon=k=>{const c=CATS[k]||CATS.lain,d=document.createElement('span');d.className='ico';d.style.background=c[1];d.innerHTML=svg(c[2]);return d};
-// hamster: mood 'happy' | 'worry' | 'panic'; cheek 0..1 = isi pipi
-function hamster(mood,cheek,wear){
-  const c=21+cheek*15,line='#9a5320',dark='#3b2013';
-  const mouth={happy:`<path d="M114 143q5.500 7 11 0q5.500 7 11 0" fill="none"/>`,worry:`<path d="M116 149q9-8 18 0" fill="none"/>`,panic:`<ellipse cx="125" cy="150" rx="8" ry="10" fill="#8c2f45"/>`}[mood];
-  const brow=mood==='happy'?'':`<path d="M92 94l18-7M158 94l-18-7" fill="none"/>`;
-  const sweat=mood==='happy'?'':`<path d="M180 80q11 15 0 21q-11-6 0-21z" fill="#a8e4ff" stroke="#5ab4e6"/>`;
-  const eye=x=>`<g class="eye"><ellipse cx="${x}" cy="112" rx="11" ry="13" fill="${dark}" stroke="none"/><g class="look" stroke="none" fill="#fff"><circle cx="${x+3.5}" cy="106" r="4.6"/><circle cx="${x-3.5}" cy="117" r="2.2"/></g></g><path class="shut" d="M${x-11} 114q11-13 22 0" fill="none" stroke="${dark}" stroke-width="5"/>`;
-  const ear=x=>`<circle cx="${x}" cy="68" r="21" fill="url(#fur)"/><ellipse cx="${x}" cy="71" rx="11" ry="12" fill="#ffb3b0" stroke="none"/>`;
-  return `<g id="ham" stroke="${line}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-  ${ear(82)}${ear(168)}
-  <path d="M66 190C48 142 62 56 125 56s77 86 59 134c-8 14-40 16-59 16s-51-2-59-16z" fill="url(#fur)"/>
-  <path d="M112 58q4-16 14-18q-3 9 0 12q6-7 14-5q-9 4-10 12z" fill="#f5a54a"/>
-  <path d="M125 62c-10 12-8 30 0 38c8-8 10-26 0-38z" fill="#fff3dd" stroke="none"/>
-  <path d="M90 200c-16-28-6-72 35-72s51 44 35 72q-35 9-70 0z" fill="url(#belly)" stroke="none"/>
-  <circle cx="${91-cheek*9}" cy="137" r="${c}" fill="url(#belly)" stroke="none"/><circle cx="${159+cheek*9}" cy="137" r="${c}" fill="url(#belly)" stroke="none"/>
-  ${eye(100)}${eye(150)}${brow}
-  <ellipse cx="${82-cheek*8}" cy="139" rx="15" ry="10" fill="url(#pink)" stroke="none"/><ellipse cx="${168+cheek*8}" cy="139" rx="15" ry="10" fill="url(#pink)" stroke="none"/>
-  <path d="M119 128q6-4 12 0q-2 8-6 8t-6-8z" fill="#ef7686" stroke="none"/>${mouth}
-  <path d="M76 133l-22-5M76 143l-21 3M174 133l22-5M174 143l21 3" fill="none" stroke-width="1.6" opacity=".55"/>
-  ${OUTFITS[S&&S.body]||''}
-  <g class="seedheld"><path d="M125 157q17 8 8 27q-8 9-16 0q-9-19 8-27z" fill="url(#seedg)"/><path d="M125 163v18" fill="none" stroke-width="2"/></g>
-  <ellipse cx="111" cy="176" rx="10" ry="12" fill="#ffd9b4" transform="rotate(-20 111 176)"/><ellipse cx="139" cy="176" rx="10" ry="12" fill="#ffd9b4" transform="rotate(20 139 176)"/>
-  <ellipse cx="95" cy="201" rx="18" ry="10" fill="#ffd9b4"/><ellipse cx="155" cy="201" rx="18" ry="10" fill="#ffd9b4"/>${sweat}${ITEMS[wear]||''}</g>`}
-// gambar aksesori, di koordinat hamster
-const OUTFITS={
-  hoodie:'<g stroke="#17324d" stroke-width="3"><path d="M71 168q54 24 108 0q10 20 5 27q-10 16-59 16t-59-16q-5-7 5-27z" fill="#3f6f9e"/><path d="M100 181l-3 16M150 181l3 16" stroke="#fff" fill="none"/></g>',
-  jersey:'<g stroke="#7d1f2b" stroke-width="3"><path d="M71 168q54 24 108 0q10 20 5 27q-10 16-59 16t-59-16q-5-7 5-27z" fill="#d94a55"/><path d="M80 178q45 17 90 0" stroke="#fff" stroke-width="5" fill="none"/></g>'};
-const ITEMS={topi:'<g fill="#2f5d8c" stroke="#17324d"><path d="M88 72q2-40 37-40t37 40q-37-12-74 0z"/><path d="M120 66q38-6 70 10q-30 10-68 0z" fill="#3f78b0"/><circle cx="125" cy="32" r="5"/></g>',
-  hitam:'<g stroke="#111" stroke-width="3"><path d="M76 102h46l-4 16q-4 9-19 9t-20-13zM128 102h46l-3 12q-5 13-20 13t-19-9z" fill="#23232e"/><path d="M120 105h10" fill="none"/><path d="M85 108l9-2M137 108l9-2" stroke="#fff" fill="none"/></g>',
-  headphone:'<g stroke="#17172b"><path d="M68 108q-6-74 57-74t57 74" fill="none" stroke-width="10"/><rect x="54" y="94" width="24" height="42" rx="11" fill="#3b3b55" stroke-width="3"/><rect x="172" y="94" width="24" height="42" rx="11" fill="#3b3b55" stroke-width="3"/><path d="M62 104v20M188 104v20" stroke="#ffd44d" stroke-width="4" fill="none"/></g>',
-  pita:'<g fill="#ff5f96"><path d="M162 60c-10-18-30-18-28-2s18 8 28 2c10-18 30-18 28-2s-18 8-28 2z"/><circle cx="162" cy="60" r="8"/></g>',
-  kacamata:'<g fill="#bfeaff55" stroke="#3b2013" stroke-width="4"><circle cx="100" cy="112" r="20"/><circle cx="150" cy="112" r="20"/><path d="M120 110q5-6 10 0" fill="none"/></g>',
-  pesta:'<g><path d="M103 64l22-56 22 56q-22 9-44 0z" fill="#6ee0c4"/><path d="M114 36l24 6M108 52l36 7" stroke="#ff5f96" stroke-width="6" fill="none"/><circle cx="125" cy="8" r="9" fill="#ffd44d"/></g>',
-  toga:'<g fill="#2b2a55" stroke="#17162f"><path d="M99 56v18q26 13 52 0V56z"/><path d="M125 28l56 21-56 21-56-21z"/><path d="M167 56v28" fill="none" stroke="#ffd44d" stroke-width="3"/><circle cx="167" cy="88" r="6" fill="#ffd44d"/></g>',
-  mahkota:'<g fill="url(#seedg)"><path d="M93 66l-7-42 23 21 16-32 16 32 23-21-7 42q-32-10-64 0z"/><circle cx="125" cy="53" r="6" fill="#ff5f96"/><circle cx="103" cy="56" r="4" fill="#6ee0c4"/><circle cx="147" cy="56" r="4" fill="#6ee0c4"/></g>'};
-const ART=(mood,cheek,wear)=>`<svg viewBox="0 0 250 230" aria-hidden="true">${hamster(mood,cheek,wear)}</svg>`;
+// gambar 3D di img/, posisinya di kamar 390x390: [x,y,lebar,tinggi, lalu kotak benda tanpa bayangan]
+const BOX={"bowl":[0.0,0.0,390.0,390.0],"ham-bad":[95.8,124.2,196.7,230.0],"ham-full":[96.2,124.2,195.4,230.0],"ham-low":[97.5,124.6,194.2,229.6],"ham-mid":[97.5,124.2,193.3,230.0],"ham-shut":[142.1,170.8,105.0,41.7],"ham-warn":[95.8,124.6,196.7,229.6],"hoodie-bad":[97.9,218.3,194.2,101.2,98.3,219.2,193.3,99.6],"hoodie-full":[97.9,232.5,194.2,87.1,98.3,232.9,193.3,85.8],"hoodie-low":[97.9,218.8,194.2,100.8,98.3,220.0,193.3,98.8],"hoodie-mid":[97.9,223.8,194.2,95.8,98.3,225.0,193.3,93.8],"hoodie-warn":[97.9,218.3,194.2,101.2,98.3,219.2,193.3,99.6],"jar-0":[0.0,0.4,390.0,389.6],"jar-1":[0.0,0.4,390.0,389.6],"jar-2":[0.0,0.4,390.0,389.6],"jar-3":[0.0,0.4,390.0,389.6],"jar-4":[0.0,0.0,390.0,390.0],"jersey-bad":[99.2,218.8,191.7,95.0,100.0,219.6,190.0,93.8],"jersey-full":[99.2,232.5,191.7,81.2,100.0,234.2,190.0,79.2],"jersey-low":[99.2,219.6,191.7,94.2,100.0,220.4,190.0,92.9],"jersey-mid":[99.2,225.0,191.7,88.8,100.0,225.8,190.0,87.5],"jersey-warn":[99.2,218.8,191.7,95.0,100.0,219.6,190.0,93.8],"lamp":[0.0,0.0,390.0,390.0,0.0,31.7,390.0,32.9],"plant":[0.0,0.0,390.0,390.0,324.6,224.6,65.4,110.0],"poster":[0.0,0.4,390.0,389.6,126.2,60.4,51.2,51.7],"room":[0.0,0.0,390.0,390.0],"rug-biru":[0.0,0.4,322.9,375.0],"rug-hijau":[0.0,0.4,389.6,389.2],"rug-ungu":[0.0,0.4,322.9,389.6],"shadow":[0.0,0.0,390.0,390.0],"sprite-seed":[23.8,152.5,92.9,131.7,24.2,152.9,92.1,130.8],"sprite-bag":[272.9,171.2,86.7,99.2,273.3,171.7,85.8,98.3],"wear-headphone":[97.1,112.5,195.8,107.5,97.5,112.9,195.0,106.7],"wear-hitam":[123.8,174.2,142.5,44.2,124.2,174.6,141.7,43.3],"wear-kacamata":[123.8,174.2,142.5,44.2,124.2,174.6,141.7,43.3],"wear-mahkota":[146.7,95.8,96.7,56.2,147.1,96.2,95.8,55.0],"wear-pesta":[162.9,67.9,64.2,83.3,163.3,68.3,63.3,82.5],"wear-pita":[200.8,123.8,62.5,31.2,201.7,124.2,61.2,30.4],"wear-toga":[134.2,113.8,121.7,52.5,134.6,114.6,120.4,51.2],"wear-topi":[145.8,111.2,98.3,57.9,146.2,111.7,97.5,57.1],"wheel":[18.8,267.9,73.3,73.3],"word":[50.4,213.3,219.6,60.8]};
+const pic=(n,cls='')=>{const b=BOX[n];return `<image href="img/${n}.webp" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="${cls}"/>`};
+const thumb=n=>{const b=BOX[n].slice(-4);return `<svg viewBox="${b.join(' ')}">${pic(n)}</svg>`};
+// hamster: mood 'happy' | 'worry' | 'panic'; cheek 0..1 = isi pipi dan sisa koin
+const hamKey=(mood,cheek)=>mood==='panic'?'bad':mood==='worry'?'warn':cheek>.85?'full':cheek>.55?'mid':'low';
+const hamLayers=(mood,cheek,wear)=>{const k=hamKey(mood,cheek),body=S&&S.body;return ['ham-'+k,body&&body+'-'+k,wear&&'wear-'+wear].filter(Boolean)};
+function hamster(mood,cheek,wear){const [base,...on]=hamLayers(mood,cheek,wear);
+  const eye=x=>`<g class="look" fill="#fff"><circle cx="${x+3}" cy="185.5" r="3.6"/><circle cx="${x-3.5}" cy="195" r="1.8"/></g>`;
+  return `<g id="ham"><g pointer-events="none">${pic(base)}${eye(166.5)}${eye(222.5)}${pic('ham-shut','shut')}${on.map(n=>pic(n)).join('')}</g><path d="M195 124c-60 0-78 45-76 90-22 40-28 90-6 122q82 34 164 0c22-32 16-82-6-122 2-45-16-90-76-90z" fill="#000" opacity="0"/></g>`}
+const ART=(mood,cheek,wear)=>`<svg viewBox="85 112 220 250" aria-hidden="true"><ellipse cx="195" cy="350" rx="92" ry="11" fill="url(#shadow)"/>${hamster(mood,cheek,wear)}</svg>`;
+Object.keys(BOX).forEach(n=>{const i=new Image();i.src='img/'+n+'.webp';(window.keep=window.keep||[]).push(i)});
 // kamar: langit ikut jam, dinding ikut keadaan uang, toples = sisa uang bebas
 // [nama, dinding terang, dinding gelap, karpet tepi, karpet, latar game bawah]
 const THEMES={ungu:['Ungu','#a79cff','#7f72e8','#5d54c9','#7a70ec','#a99cff'],biru:['Biru malam','#6b93cf','#3d5f9c','#27406b','#3a5c94','#7ea3da'],hijau:['Hijau','#7cc9a6','#3f9478','#23705a','#35906f','#86cfae']};
@@ -334,35 +310,25 @@ function setTheme(k){pickedTheme=k;try{localStorage.setItem(KEY+'-tema',k)}catch
 document.querySelectorAll('[data-themes]').forEach(box=>Object.entries(THEMES).forEach(([k,t])=>{const b=el('button'),dot=el('i');b.type='button';b.dataset.k=k;dot.style.background=`linear-gradient(135deg,${t[1]},${t[3]})`;b.append(dot,el('span',t[0]));b.onclick=()=>setTheme(k);box.append(b)}));
 applyTheme();
 const WALLS={def:['#a79cff','#7f72e8'],mint:['#9fe6cf','#5cbfa6'],persik:['#ffc2a8','#f28d7c'],warn:['#ffc977','#e39235'],bad:['#f09aa8','#c94e68']};
-const PIECES={
-  poster:'<g transform="rotate(-3 152 76)"><rect x="126" y="50" width="54" height="54" rx="7" fill="#fff"/><rect x="131" y="55" width="44" height="44" rx="4" fill="#ffe08a"/><circle cx="153" cy="80" r="13" fill="#f5a54a"/><circle cx="143" cy="68" r="6" fill="#f5a54a"/><circle cx="163" cy="68" r="6" fill="#f5a54a"/><circle cx="148" cy="78" r="2" fill="#3b2013"/><circle cx="158" cy="78" r="2" fill="#3b2013"/></g>',
-  tanaman:'<g><ellipse cx="362" cy="246" rx="28" ry="8" fill="url(#shadow)"/><g fill="#4fbf7f" stroke="#2f8f5a" stroke-width="2"><path d="M360 214q-34-6-30-38q28 4 30 38z"/><path d="M362 214q30-12 24-44q-28 10-24 44z"/><path d="M361 214q-14-34 2-56q18 24-2 56z"/></g><path d="M340 212h42l-7 34h-28z" fill="#e8795a"/><rect x="336" y="207" width="50" height="10" rx="4" fill="#f4936f"/></g>',
-  lampu:'<g><path d="M-6 36q50 34 100 6q50 34 100 4q50 34 100 2q50 30 102-6" fill="none" stroke="#4b3b7a" stroke-width="2"/>'+[[20,52],[54,56],[118,55],[156,57],[220,54],[258,55],[322,52],[356,42]].map(([x,y],i)=>`<g class="twinkle" style="animation-delay:${i*.23}s"><circle cx="${x}" cy="${y}" r="12" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="4.5" fill="${['#ffe27a','#ff9ec0','#9ff0d8'][i%3]}"/></g>`).join('')+'</g>'};
 function room(state,mood,cheek,wear,jar){
   const h=new Date().getHours(),night=h<6||h>=18,dusk=h>=15&&h<18;
   const sky=night?['#1c1b4d','#453e8c']:dusk?['#ff9d76','#ffd59a']:['#7fcdff','#d6f2ff'];
   const th=THEMES[theme()],[w1,w2]=WALLS[state||S.wall]||[th[1],th[2]];
-  const light=night?'<circle cx="326" cy="96" r="30" fill="url(#glow)"/><circle cx="326" cy="96" r="15" fill="#fff3c4"/><circle cx="333" cy="91" r="13" fill="#27245c"/><g fill="#fff" class="twinkle"><circle cx="292" cy="86" r="1.8"/><circle cx="350" cy="128" r="1.5"/><circle cx="296" cy="132" r="1.2"/></g>'
-    :'<circle cx="'+(dusk?304:328)+'" cy="'+(dusk?122:96)+'" r="34" fill="url(#glow)"/><circle cx="'+(dusk?304:328)+'" cy="'+(dusk?122:96)+'" r="14" fill="#ffdd57"/><g class="cloud" fill="#fff" opacity=".92"><path d="M284 114q3-13 17-9q10-11 20 2q14-1 12 10h-48z"/></g>';
-  const level=Math.round(Math.max(0,Math.min(1,jar))*9);
-  let seeds='';for(let i=0;i<level*3;i++){const x=41+(i%3)*15+(i%2)*3,y=190-Math.floor(i/3)*6;seeds+=`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="4.5" fill="url(#seedg)" stroke="#a76a10" stroke-width="1"/>`}
-  return `<svg viewBox="0 0 390 340" role="img" aria-label="Kamar hamster">
-  <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w2}"/><stop offset="1" stop-color="${w1}"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-  <rect width="390" height="340" fill="url(#wall)"/>
-  <g fill="#fff" opacity=".09">${[...Array(48)].map((_,i)=>`<circle cx="${(i%8)*52+(Math.floor(i/8)%2)*26+8}" cy="${Math.floor(i/8)*46+24}" r="5"/>`).join('')}</g>
-  <g class="tap" data-hit="window"><rect x="270" y="66" width="96" height="92" rx="46" ry="40" fill="url(#sky)"/>${light}<rect x="270" y="66" width="96" height="92" rx="46" ry="40" fill="none" stroke="#fff" stroke-width="8"/><path d="M318 68v88M272 114h92" stroke="#fff" stroke-width="4"/><rect x="260" y="156" width="116" height="10" rx="5" fill="#fff"/></g>
-  ${(S.deco||[]).includes('poster')?PIECES.poster:''}
-  <rect x="16" y="200" width="94" height="10" rx="5" fill="#8a5232"/><path d="M28 210v14l14-14M98 210v14l-14-14" fill="#6f3f25"/>
-  <g class="tap" data-hit="jar"><rect x="30" y="140" width="66" height="60" rx="16" fill="#ffffff40" stroke="#fff" stroke-width="3"/>${seeds}<path d="M38 148v40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><rect x="36" y="128" width="54" height="15" rx="6" fill="#ff8f6b"/></g>
-  <rect y="262" width="390" height="78" fill="url(#floor)"/><rect y="256" width="390" height="9" fill="#fff4" /><path d="M0 290h390M0 318h390M70 265v25M230 265v25M150 290v28M320 290v28" stroke="#8a5232" stroke-width="1.5" opacity=".5"/>
-  <g class="tap" data-hit="wheel"><ellipse cx="54" cy="306" rx="46" ry="10" fill="url(#shadow)"/><g stroke="#f4f1ff" stroke-width="5" fill="none" stroke-linecap="round"><g class="wheel"><circle cx="54" cy="266" r="36"/><path d="M54 230v72M18 266h72M29 241l50 50M79 241l-50 50" stroke-width="3"/></g><path d="M34 306l20-40 20 40" stroke="#c9c2f5"/></g><circle cx="54" cy="266" r="6" fill="#ff8f6b"/></g>
-  <ellipse cx="195" cy="304" rx="116" ry="25" fill="${th[3]}"/><ellipse cx="195" cy="302" rx="112" ry="23" fill="${th[4]}"/><ellipse cx="195" cy="302" rx="88" ry="16" fill="none" stroke="#fff7" stroke-width="3" stroke-dasharray="9 9"/>
-  ${(S.deco||[]).includes('tanaman')?PIECES.tanaman:'<g><ellipse cx="342" cy="308" rx="32" ry="9" fill="url(#shadow)"/><path d="M316 292h52l-7 18h-38z" fill="#ff6f9f"/><ellipse cx="342" cy="292" rx="26" ry="7" fill="#8a5a16"/></g>'}
-  <ellipse cx="195" cy="300" rx="84" ry="13" fill="url(#shadow)"/>
-  <g transform="translate(63 76) scale(1.06)"><g id="pet" class="tap">${hamster(mood,cheek,wear)}</g></g>
-  ${(S.deco||[]).includes('lampu')?PIECES.lampu:''}
-  <rect width="390" height="340" fill="url(#shade-top)" pointer-events="none"/>
-  ${night?'<rect width="390" height="340" fill="#141046" opacity=".2" pointer-events="none"/><circle cx="195" cy="200" r="170" fill="url(#glow)" opacity=".22" pointer-events="none"/>':''}</svg>`}
+  const sx=dusk?300:334,sy=dusk?148:100;
+  const light=night?'<circle cx="336" cy="100" r="30" fill="url(#glow)"/><circle cx="336" cy="100" r="13" fill="#fff3c4"/><circle cx="342" cy="96" r="11" fill="#27245c"/><g fill="#fff" class="twinkle"><circle cx="296" cy="92" r="1.8"/><circle cx="350" cy="136" r="1.5"/><circle cx="294" cy="140" r="1.2"/></g>'
+    :`<circle cx="${sx}" cy="${sy}" r="34" fill="url(#glow)"/><circle cx="${sx}" cy="${sy}" r="13" fill="#ffdd57"/><g class="cloud" fill="#fff" opacity=".92"><path d="M284 122q3-13 17-9q10-11 20 2q14-1 12 10h-48z"/></g>`;
+  const level=jar>0?Math.max(1,Math.round(Math.min(1,jar)*4)):0,deco=S.deco||[];
+  const glow=[0,1,2,3,4,5,6,7].map(i=>{const x=10.5+i*51.25,y=41+24*Math.abs(Math.sin((x+10)/102*Math.PI));return `<circle class="twinkle" style="animation-delay:${i*.23}s" cx="${x}" cy="${y}" r="${night?20:13}" fill="url(#glow)"/>`}).join('');
+  return `<svg viewBox="0 0 390 390" role="img" aria-label="Kamar hamster">
+  <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w2}"/><stop offset=".85" stop-color="${w1}"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+  <rect width="390" height="390" fill="url(#wall)"/>
+  <g class="tap" data-hit="window"><rect x="272" y="78" width="92" height="87" rx="30" fill="url(#sky)"/>${light}</g>
+  <g pointer-events="none">${pic('room')}${deco.includes('poster')?pic('poster'):''}</g>
+  <g class="tap" data-hit="jar"><g pointer-events="none">${pic('jar-'+level)}</g><rect x="30" y="150" width="72" height="90" fill="#000" opacity="0"/></g>
+  <g class="tap" data-hit="wheel"><g class="wheel" pointer-events="none">${pic('wheel')}</g><circle cx="56" cy="304" r="36" fill="#000" opacity="0"/></g>
+  <g pointer-events="none">${pic(deco.includes('tanaman')?'plant':'bowl')}${deco.includes('lampu')?pic('lamp')+glow:''}${pic('rug-'+theme())}${pic('shadow')}</g>
+  <g id="pet" class="tap">${hamster(mood,cheek,wear)}</g>
+  ${night?'<rect width="390" height="390" fill="#141046" opacity=".15" pointer-events="none"/><circle cx="195" cy="220" r="190" fill="url(#glow)" opacity=".25" pointer-events="none"/>':''}</svg>`}
 // bunyi cicit pendek
 let ac;function squeak(notes){if(S&&S.mute)return;try{ac=ac||new AudioContext();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.07);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)})}catch(e){}}
 let shown=0,countId;
@@ -382,6 +348,7 @@ function show(t){tab=t;month=null;$('search').value='';['home','history','shop',
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));scrollTo(0,0)}
 function setup(editing){$('app').hidden=true;$('setup').hidden=false;$('cancelSetup').hidden=!editing;$('restore0').hidden=editing;$('startBtn').textContent=editing?'Simpan':'Mulai';$('setupTitle').textContent=editing?'Ubah data':'Kenalan dulu';$('setupArt').innerHTML=ART('happy',.4);
   $('sPay').min=J.addDays(today(),1);$('sPay').value=S&&S.payday>today()?S.payday:'';$('sBal').value=S?S.balance.toLocaleString('id-ID'):'';$('sSave').value=S&&S.save?S.save.toLocaleString('id-ID'):'';scrollTo(0,0)}
+let drawn='';
 function render(){
   if(!S)return setup(false);
   G.init(S);
@@ -390,7 +357,7 @@ function render(){
   if(S.log[t]!==r.jatah){S.log[t]=r.jatah;save()}
   const state=r.left<0||r.jatah===0?'bad':ratio<.3?'warn':'',streak=J.streak(S,t);
   if(streak>(S.best||0)){S.best=streak;save()}
-  $('scene').innerHTML=room(state,state==='bad'?'panic':state==='warn'?'worry':'happy',ratio,S.wear,S.balance>0?r.free/S.balance:0);
+  const art=room(state,state==='bad'?'panic':state==='warn'?'worry':'happy',ratio,S.wear,S.balance>0?r.free/S.balance:0);if(art!==drawn)$('scene').innerHTML=drawn=art;
   $('money').className='card money '+state;
   $('say').textContent=r.expired?'Tanggalnya udah lewat. Mulai periode baru, ya.':r.jatah===0?'Lumbungku kosong… tahan dulu jajannya.':r.left<0?'Waduh, kebablasan. Besok kita irit ya.':r.left===0?'Jatah hari ini pas habis.':ratio<.3?'Pelan-pelan, tinggal dikit.':r.spent?'Masih aman. Pinter.':'Pipiku penuh! Jatah hari ini masih utuh.';
   $('leftLbl').textContent=r.left<0?'Lewat jatah hari ini':'Masih boleh dipakai hari ini';
@@ -420,7 +387,7 @@ function render(){
 }
 
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 1.500-5 3-6 0 2 1 3 2 3 0-4 0-7 2-10z" fill="#ffb02e"/><path d="M12 13c3 3 3 4 3 5.500a3 3 0 0 1-6 0c0-1.500 1-2.500 3-5.500z" fill="#ffe27a"/></svg>';
-const SEEDICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q10 6 5 17q-5 6-10 0q-5-11 5-17z" fill="#ffd44d" stroke="#9a5320" stroke-width="1.600"/></svg>';
+const SEEDICON='<img class="ic3" src="img/sprite-seed.webp" alt="">';
 const longDate=d=>new Date(d+'T12:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
 function spendRow(list,x){const li=el('li'),b=el('button',undefined,'row'),name=(CATS[x.cat]||CATS.lain)[0],w=el('span',x.note||name,'who');b.type='button';if(x.note)w.append(el('small',name));
   b.append(icon(x.cat),w,el('b',rp(x.amount)));b.setAttribute('aria-label','Ubah '+(x.note||name)+' '+rp(x.amount));b.onclick=()=>sheet(true,x.id);li.append(b);list.append(li)}
@@ -478,7 +445,7 @@ function feed(){if(!G.feed(S))return toast('Bijimu habis. Selesaikan misi buat d
     if(S.love%10===0){confetti();toast('Naik ke level '+G.level(S)+'!')}},550);hud();earn('suap','Hamstermu kenyang.')}
 function shop(){const boxes={topi:$('shop-topi'),baju:$('shop-baju'),kamar:$('shop-kamar'),dinding:$('shop-dinding')};Object.values(boxes).forEach(b=>b.textContent='');
   Object.entries(G.ITEMS).forEach(([k,[name,kind,price,need]])=>{const own=G.owns(S,k),on=S.wear===k||S.body===k||S.wall===k||S.deco.includes(k),b=el('button',undefined,own?'':'lock');b.type='button';
-    const art=kind==='topi'?`<svg viewBox="${{topi:'82 22 114 62',hitam:'70 94 110 40',headphone:'50 26 150 114',pita:'126 36 72 50',kacamata:'74 86 102 52',pesta:'96 0 58 70',toga:'66 24 118 72',mahkota:'82 14 86 60'}[k]}" stroke="#9a5320" stroke-width="3" stroke-linejoin="round">${ITEMS[k]}</svg>`:kind==='baju'?`<svg viewBox="60 160 130 56" stroke-linejoin="round">${OUTFITS[k]}</svg>`:kind==='kamar'?`<svg viewBox="${{poster:'120 44 66 66',tanaman:'326 156 74 96',lampu:'0 30 130 48'}[k]}">${PIECES[k]}</svg>`:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${WALLS[k][0]}" stroke="${WALLS[k][1]}" stroke-width="4"/></svg>`;
+    const art=kind==='topi'?thumb('wear-'+k):kind==='baju'?thumb(k+'-bad'):kind==='kamar'?thumb({poster:'poster',tanaman:'plant',lampu:'lamp'}[k]):`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${WALLS[k][0]}" stroke="${WALLS[k][1]}" stroke-width="4"/></svg>`;
     b.innerHTML=art;b.append(el('b',name),el('small',own?(on?'Dipakai':'Pakai'):price+' biji'));if(!own&&need)b.append(el('small','atau hemat '+need+' hari'));
     b.setAttribute('aria-pressed',on);b.onclick=()=>{const fresh=!G.owns(S,k);if(!G.buy(S,k))return toast('Kurang '+(price-S.seeds)+' biji lagi');G.use(S,k);save();render();squeak([700,900,1200]);if(fresh){confetti();toast(name+' jadi milikmu!')}};boxes[kind].append(b)})}
 // ---- musik latar: lagu kotak musik pendek, dibuat langsung oleh app
@@ -493,9 +460,8 @@ addEventListener('pointerdown',()=>{if(S&&S.music){if(!musicT)music();else ac.re
 
 // ---- mini game: geser hamster, tangkap biji, hindari tas belanja
 const gm={on:false},cv=$('cv'),cx=cv.getContext('2d');
-let hamImg;
-function hamPicture(){const defs=document.querySelector('defs').outerHTML,body=hamster('happy',.7,S.wear).replaceAll('class="shut"','opacity="0"');
-  hamImg=new Image();hamImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="250" height="240" viewBox="0 -15 250 240">${defs}${body}</svg>`)}
+let hamImgs=[];const sprite=n=>Object.assign(new Image(),{src:'img/sprite-'+n+'.webp'}),seedImg=sprite('seed'),bagImg=sprite('bag');
+function hamPicture(){hamImgs=hamLayers('happy',1,S.wear).map(n=>{const i=new Image();i.onload=()=>{if(!gm.on)draw2()};i.src='img/'+n+'.webp';i.box=BOX[n];return i})}
 function fit(){const r=$('game').getBoundingClientRect(),d=devicePixelRatio||1;gm.w=r.width;gm.h=r.height;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
 function openGame(){$('game').hidden=false;hamPicture();fit();const left=G.PLAY_CAP-(G.day(S,today()).play||0);
   $('gTitle').textContent='Tangkap biji';$('gText').textContent='Geser buat gerakin hamster. Biji +1, biji emas +5, tas belanja -3. '+(left?'Masih bisa dapet '+left+' biji hari ini.':'Jatah biji dari game udah penuh, main buat seru aja.');
@@ -516,11 +482,11 @@ function tick(now){if(!gm.on)return;const dt=Math.min(.05,(now-gm.last)/1000);gm
 function draw2(){const {w,h}=gm,g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,THEMES[theme()][3]);g.addColorStop(1,THEMES[theme()][5]);cx.fillStyle=g;cx.fillRect(0,0,w,h);
   cx.fillStyle='#e0a56e';cx.fillRect(0,h-40,w,40);cx.fillStyle='#b9774a';cx.fillRect(0,h-40,w,6);
   for(const it of gm.items){cx.save();cx.translate(it.x,it.y);cx.rotate(Math.sin(it.a)*.5);
-    if(it.kind==='bag'){cx.fillStyle='#ff6f9f';cx.strokeStyle='#8c2f55';cx.lineWidth=3;cx.fillRect(-17,-10,34,30);cx.strokeRect(-17,-10,34,30);cx.beginPath();cx.arc(0,-10,9,Math.PI,0);cx.stroke()}
-    else{const s=it.kind==='gold'?1.5:1;cx.scale(s,s);if(it.kind==='gold'){cx.shadowColor='#fff6b0';cx.shadowBlur=18}
-      cx.fillStyle=it.kind==='gold'?'#fff08a':'#ffc21f';cx.strokeStyle='#8a5a16';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(0,-15);cx.bezierCurveTo(14,-8,13,12,0,15);cx.bezierCurveTo(-13,12,-14,-8,0,-15);cx.fill();cx.stroke()}
+    const im=it.kind==='bag'?bagImg:seedImg,h=it.kind==='gold'?50:it.kind==='bag'?48:34;if(it.kind==='gold'){cx.shadowColor='#fff6b0';cx.shadowBlur=22}
+    if(im.complete&&im.naturalWidth){const w2=h*im.naturalWidth/im.naturalHeight;cx.drawImage(im,-w2/2,-h/2,w2,h)}
     cx.restore()}
-  if(hamImg&&hamImg.complete)cx.drawImage(hamImg,gm.x-65,h-145,130,125);else if(hamImg)hamImg.onload=draw2;
+  for(const i of hamImgs)if(i.complete&&i.naturalWidth){const k=.68,[x,y,bw,bh]=i.box;cx.drawImage(i,gm.x+(x-195)*k,h-14+(y-356)*k,bw*k,bh*k);
+    if(i===hamImgs[0]){cx.fillStyle='#fff';for(const ex of[166.5,222.5]){cx.beginPath();cx.arc(gm.x+(ex+3-195)*k,h-14+(185.5-356)*k,3.6*k,0,7);cx.arc(gm.x+(ex-3.5-195)*k,h-14+(195-356)*k,1.8*k,0,7);cx.fill()}}}
   cx.font='700 24px Fredoka,system-ui';cx.textAlign='center';for(const p of gm.pops){cx.fillStyle=p.c;cx.fillText(p.t,p.x,p.y)}}
 function endGame(){gm.on=false;const n=G.playReward(S,today(),gm.score);save();hud();
   $('gTitle').textContent='Skor '+gm.score;S.high=Math.max(S.high||0,gm.score);save();
@@ -577,7 +543,7 @@ $('dPick').onchange=()=>{const v=$('dPick').value;if(v&&v<=today())date=v;draw()
 $('ok').onclick=()=>{const n=Number(typed);if(!n)return toast('Ketik nominalnya dulu');const data={date,amount:n,cat,note:$('note').value};
   if(editing){D.editSpend(S,editing,data);save();sheet(false);render();return toast('Perubahan disimpan')}
   const x=D.addSpend(S,data);save();sheet(false);if(tab!=='history')show('home');render();
-  const sc=$('scene');$('ham').classList.add('chomp');squeak([500,420,520,440]);for(let i=0;i<5;i++){const s=el('i',undefined,'seed');s.style.setProperty('--x',(i-2)*34+'px');s.style.animationDelay=i*60+'ms';sc.append(s);setTimeout(()=>s.remove(),1100)}
+  const sc=$('scene');replay($('ham'),'chomp');squeak([500,420,520,440]);for(let i=0;i<5;i++){const s=el('i',undefined,'seed');s.style.setProperty('--x',(i-2)*34+'px');s.style.animationDelay=i*60+'ms';sc.append(s);setTimeout(()=>s.remove(),1100)}
   if(navigator.vibrate)navigator.vibrate(30);const got=date===today()?earn('catat','',true):0;toast(rp(n)+' dicatat'+(got?' · +'+got+' biji':''),'Urungkan',()=>{D.removeSpend(S,x.id);save();render()})};
 $('del').onclick=()=>{const undo=D.removeSpend(S,editing);save();sheet(false);render();toast('Transaksi dihapus','Urungkan',()=>{undo();save();render()})};
 $('add').onclick=()=>sheet(true);$('close').onclick=()=>sheet(false);$('shade').onclick=e=>{if(e.target===$('shade'))sheet(false)};
