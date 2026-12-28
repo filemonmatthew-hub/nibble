@@ -233,7 +233,7 @@ details summary{font:700 16px var(--d);cursor:pointer}details p{margin-top:8px;f
     <h2>Data kamu</h2>
     <div class="card"><p class="empty" id="backupInfo"></p><button class="btn press" type="button" id="backup">Simpan backup</button><button class="btn quiet press" type="button" id="restore">Pulihkan dari backup</button><button class="btn quiet press" type="button" id="csv">Ekspor ke Excel (CSV)</button><button class="danger" type="button" id="wipe">Hapus semua data</button></div>
     <div class="card"><details><summary>Cara jatah dihitung</summary><p>Uang bebas = saldo dikurangi tagihan yang belum dibayar dan uang yang disisihkan. Uang bebas dibagi jumlah hari sampai uang berikutnya masuk. Itu jatah harianmu. Kalau hari ini lebih hemat, jatah besok naik.</p></details>
-      <details><summary>Privasi</summary><p>Tidak ada akun, iklan, atau pelacak. Catatan keuanganmu cuma tersimpan di perangkat ini. Kalau data aplikasi atau browser dihapus, datanya ikut hilang, jadi simpan backup sesekali.</p></details></div>
+      <details><summary>Privasi</summary><p>Tidak ada akun atau iklan. Catatan keuanganmu cuma tersimpan di perangkat ini. Versi web menghitung jumlah pengunjung lewat Vercel Web Analytics (halaman, asal tautan, negara, jenis perangkat), tanpa isi catatanmu. Kalau data aplikasi atau browser dihapus, datanya ikut hilang, jadi simpan backup sesekali.</p></details></div>
     <p class="empty" style="text-align:center">Nibble 2.0 · buatan Filemon</p>
   </section>
 
@@ -608,6 +608,9 @@ if(window.Android)document.querySelectorAll('.webonly').forEach(e=>e.remove());
 else{let prompt2;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt2=e;const c=$('installCard');if(c)c.hidden=false});
   $('install').onclick=()=>{prompt2?.prompt();$('installCard').hidden=true};
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+// hitung jumlah pengunjung web (Vercel Web Analytics), cuma alamat halaman tanpa isi data; tidak jalan di APK
+if(!window.Android&&location.protocol==='https:'){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  va('beforeSend',e=>({...e,url:e.url.split(/[?#]/)[0]}));const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.append(s)}
 show('home');render();hello();
 </script>
 </body>
