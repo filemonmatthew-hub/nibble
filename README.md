@@ -3,7 +3,9 @@
 A daily spending allowance app with a pet hamster. Enter the money you have and the date you get more; Nibble shows how much is safe to spend today. The UI is in Indonesian.
 
 - Today's allowance after unpaid bills and savings, with a preview before you buy
-- History, categories and a saving streak
+- Full history per month with notes, search, edit and undo; categories and a saving streak
+- Backup and restore as a file, CSV export
+- Installable on the web and works offline
 - A hamster to pet and feed, daily quests, a shop, a catch-the-seeds mini game
 - Data stays on the device (no account, no server)
 

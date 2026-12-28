@@ -1,16 +1,21 @@
 package com.filemon.nibble;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 
 /** Shows the bundled web app. No internet permission: every file comes from the APK. */
 public class MainActivity extends Activity {
     private static final String HOST = "nibble.app";
     private WebView web;
+    private static final int SAVE = 3, OPEN = 4;
+    private String saveName, saveContent;
+    private ValueCallback<Uri[]> picker;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -25,6 +30,14 @@ public class MainActivity extends Activity {
                     requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
             }
             @JavascriptInterface public void cancelReminder() { Reminder.cancel(MainActivity.this); }
+            /** Lets the person choose where to put a backup or CSV file. */
+            @JavascriptInterface public void saveFile(final String name, final String type, final String content) {
+                runOnUiThread(new Runnable() { public void run() {
+                    saveName = name; saveContent = content;
+                    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name), SAVE);
+                } });
+            }
         }, "Android");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -39,8 +52,33 @@ public class MainActivity extends Activity {
                 }
             }
         });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (picker != null) picker.onReceiveValue(null);
+                picker = callback;
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN);
+                return true;
+            }
+        });
         setContentView(web);
         web.loadUrl("https://" + HOST + "/");
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+        if (request == OPEN && picker != null) {
+            picker.onReceiveValue(uri == null ? null : new Uri[]{uri});
+            picker = null;
+        } else if (request == SAVE && uri != null && saveContent != null) {
+            try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                out.write(saveContent.getBytes("UTF-8"));
+                web.evaluateJavascript("fileSaved(" + org.json.JSONObject.quote(saveName) + ")", null);
+            } catch (IOException e) {
+                web.evaluateJavascript("toast('Gagal menyimpan file')", null);
+            }
+            saveContent = null;
+        }
     }
 
     /** Back closes the sheet or goes home first, then leaves the app. */
