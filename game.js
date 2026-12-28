@@ -3,12 +3,16 @@
   const REWARD = { datang: 5, catat: 5, elus: 2, suap: 2, hemat: 10 };
   // [nama, jenis, harga biji, streak yang membukanya gratis]
   const ITEMS = {
-    pita: ['Pita', 'topi', 15, 1], kacamata: ['Kacamata', 'topi', 25, 3], pesta: ['Topi pesta', 'topi', 35],
+    topi: ['Topi baseball', 'topi', 15, 1], pita: ['Pita', 'topi', 15], kacamata: ['Kacamata', 'topi', 25, 3], hitam: ['Kacamata hitam', 'topi', 30],
+    headphone: ['Headphone', 'topi', 40], pesta: ['Topi pesta', 'topi', 35],
     toga: ['Toga', 'topi', 80, 7], mahkota: ['Mahkota', 'topi', 150, 14],
     poster: ['Poster', 'kamar', 15], tanaman: ['Tanaman', 'kamar', 20], lampu: ['Lampu hias', 'kamar', 30],
+    hoodie: ['Hoodie', 'baju', 50], jersey: ['Jersey', 'baju', 45],
     mint: ['Dinding mint', 'dinding', 40], persik: ['Dinding persik', 'dinding', 40]
   };
   function init(s) {
+    // Pita dulu hadiah streak pertama; yang sudah punya tetap punya.
+    if (!s.v) { if (s.best >= 1) s.owned = (s.owned || []).concat('pita'); s.v = 2; }
     s.seeds = s.seeds ?? 10; s.love = s.love || 0; s.owned = s.owned || []; s.deco = s.deco || []; s.best = s.best || 0;
     return s;
   }
@@ -32,6 +36,7 @@
   function use(s, id) {
     const kind = ITEMS[id][1];
     if (kind === 'topi') s.wear = s.wear === id ? null : id;
+    else if (kind === 'baju') s.body = s.body === id ? null : id;
     else if (kind === 'dinding') s.wall = s.wall === id ? null : id;
     else s.deco = s.deco.includes(id) ? s.deco.filter(x => x !== id) : s.deco.concat(id);
   }

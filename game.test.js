@@ -31,3 +31,13 @@ test('hadiah mini game dibatasi per hari', () => {
   assert.equal(G.playReward(s, T, 30), 10); assert.equal(G.playReward(s, T, 30), 5); assert.equal(G.playReward(s, T, 30), 0);
   assert.equal(G.playReward(s, '2026-12-28', 2), 0); assert.equal(s.seeds, 25);
 });
+test('pita lama tetap dimiliki, pemain baru dapat topi sebagai hadiah pertama', () => {
+  assert.equal(G.owns(G.init({ best: 2 }), 'pita'), true);
+  const s = G.init({}); s.best = 1;
+  assert.equal(G.owns(s, 'topi'), true); assert.equal(G.owns(s, 'pita'), false);
+});
+test('baju dan topi bisa dipakai bersamaan', () => {
+  const s = G.init({});
+  G.use(s, 'topi'); G.use(s, 'hoodie'); assert.equal(s.wear, 'topi'); assert.equal(s.body, 'hoodie');
+  G.use(s, 'jersey'); assert.equal(s.body, 'jersey'); G.use(s, 'jersey'); assert.equal(s.body, null);
+});
