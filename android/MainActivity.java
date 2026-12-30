@@ -71,6 +71,11 @@ public class MainActivity extends Activity {
                     return new WebResourceResponse("text/plain", "UTF-8", 404, "Not found", null, new ByteArrayInputStream(new byte[0]));
                 }
             }
+            // Only the bundled app may open here: other sites must not reach the Android bridge.
+            // API 24+ (the build jar is API 23, so no @Override)
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                return !HOST.equals(r.getUrl().getHost());
+            }
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> callback, FileChooserParams params) {
