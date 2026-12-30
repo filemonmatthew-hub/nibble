@@ -1,5 +1,5 @@
 // Offline: ambil dari jaringan dulu supaya selalu versi terbaru, kalau gagal pakai simpanan.
-const CACHE = 'nibble-v6';
+const CACHE = 'nibble-v7';
 const FILES = ['./', 'jatah.js', 'game.js', 'gabung.js', 'data.js', 'akun.js', 'ui.js', 'favicon.png', 'icon.png', 'icon-512.png', 'manifest.webmanifest',
   ...['bowl', 'ham-bad', 'ham-full', 'ham-low', 'ham-mid', 'ham-shut', 'ham-warn', 'hoodie-bad', 'hoodie-full', 'hoodie-low', 'hoodie-mid', 'hoodie-warn', 'jar-0', 'jar-1', 'jar-2', 'jar-3', 'jar-4', 'jersey-bad', 'jersey-full', 'jersey-low', 'jersey-mid', 'jersey-warn', 'lamp', 'plant', 'poster', 'room', 'rug-biru', 'rug-hijau', 'rug-ungu', 'shadow', 'sprite-bag', 'sprite-seed', 'wear-headphone', 'wear-hitam', 'wear-kacamata', 'wear-mahkota', 'wear-pesta', 'wear-pita', 'wear-toga', 'wear-topi', 'wheel', 'word'].map(n => `img/${n}.webp`)];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
