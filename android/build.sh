@@ -10,7 +10,7 @@ rm -rf out && mkdir -p out/cls out/assets/fonts out/res/mipmap-xxxhdpi out/npm
 for f in fredoka-latin-{500,700} nunito-latin-{600,800}; do
   cp out/npm/node_modules/@fontsource/${f%-latin-*}/files/$f-normal.woff2 out/assets/fonts/
 done
-cp ../jatah.js ../game.js ../data.js ../icon.png out/assets/
+cp ../jatah.js ../game.js ../gabung.js ../data.js ../akun.js ../icon.png out/assets/
 cp -r ../img out/assets/
 cp ../icon.png out/res/mipmap-xxxhdpi/ic_launcher.png
 python3 - <<'P'

@@ -1,5 +1,6 @@
 // Operasi data: catat, ubah, hapus, riwayat, backup. Tidak menyentuh tampilan.
 (function (root) {
+  const M = typeof module !== 'undefined' ? require('./gabung.js') : root.Gabung;
   const CATS = ['makan', 'minum', 'jalan', 'jajan', 'belanja', 'lain'];
   const WEAR = ['topi', 'pita', 'kacamata', 'hitam', 'headphone', 'pesta', 'toga', 'mahkota'];
   const BODY = ['hoodie', 'jersey'], WALL = ['mint', 'persik'], DECO = ['poster', 'tanaman', 'lampu'];
@@ -11,6 +12,12 @@
   const cat = c => CATS.includes(c) ? c : 'lain';
   const only = (list, v) => list.includes(v) ? v : null;
   const list = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
+
+  // Id tetap untuk data lama yang belum punya, supaya dua perangkat dengan backup yang sama tidak jadi dobel.
+  const oldIds = (prefix, items, key) => {
+    const n = {};
+    return items.map((x, i) => { if (x.id) return x; const k = key(x); n[k] = (n[k] || 0) + 1; return { ...x, id: (prefix + k + '-' + n[k]).slice(0, 80) }; });
+  };
 
   function addSpend(s, x) {
     const item = { id: newId(), date: x.date, amount: x.amount, cat: cat(x.cat), note: text(x.note, 60) };
@@ -45,9 +52,12 @@
     s.balance = Number.isSafeInteger(raw.balance) ? raw.balance : 0;
     s.payday = raw.payday; s.save = int(raw.save);
     s.spend = list(raw.spend).filter(x => isDate(x.date) && money(x.amount))
-      .map(x => ({ id: text(x.id, 24) || newId(), date: x.date, amount: x.amount, cat: cat(x.cat), note: text(x.note, 60) }));
-    s.incomes = list(raw.incomes).filter(x => isDate(x.date) && money(x.amount)).map(x => ({ date: x.date, amount: x.amount }));
-    s.bills = list(raw.bills).filter(b => money(b.amount)).map(b => ({ name: text(b.name, 40) || 'Tagihan', amount: b.amount, paid: !!b.paid }));
+      .map(x => ({ id: text(x.id, 80), date: x.date, amount: x.amount, cat: cat(x.cat), note: text(x.note, 60) }));
+    s.spend = oldIds('s', s.spend, x => x.date + x.cat + x.amount);
+    s.incomes = list(raw.incomes).filter(x => isDate(x.date) && money(x.amount)).map(x => ({ id: text(x.id, 80), date: x.date, amount: x.amount }));
+    s.incomes = oldIds('i', s.incomes, x => x.date + x.amount);
+    s.bills = list(raw.bills).filter(b => money(b.amount)).map(b => ({ id: text(b.id, 80), name: text(b.name, 40) || 'Tagihan', amount: b.amount, paid: !!b.paid }));
+    s.bills = oldIds('b', s.bills, b => b.name + b.amount);
     s.log = {};
     for (const [d, n] of Object.entries(raw.log || {})) if (isDate(d) && int(n, -1) >= 0) s.log[d] = n;
     s.wear = only(WEAR, raw.wear); s.body = only(BODY, raw.body); s.wall = only(WALL, raw.wall);
@@ -75,6 +85,48 @@
       .sort((a, b) => a[0].localeCompare(b[0]));
     return [['tanggal', 'jenis', 'kategori', 'nominal', 'catatan'], ...rows].map(r => r.map(cell).join(',')).join('\n');
   }
-  const api = { addSpend, editSpend, removeSpend, byDay, sanitize, toBackup, fromBackup, toCSV };
+
+  // ---- sinkron antar perangkat
+  // Pengaturan yang memang milik perangkat, tidak ikut disimpan di akun.
+  const DEVICE = ['remind', 'mute', 'music'];
+  const toDoc = s => { const d = sanitize(JSON.parse(JSON.stringify(s))); DEVICE.forEach(k => delete d[k]); return d; };
+  const fromDoc = (doc, s) => sanitize({ ...doc, remind: s && s.remind, mute: s && s.mute, music: s && s.music });
+  const sum = a => a.reduce((t, x) => t + x.amount, 0);
+  // Saldo tanpa pengaruh catatan. Yang digabung angka ini, lalu catatan hasil gabungan dihitungkan lagi,
+  // jadi saldo selalu cocok dengan daftarnya.
+  const flow = s => sum(s.incomes) - sum(s.spend) - sum(s.bills.filter(b => b.paid));
+  const byId = (a, b) => (a.date || '').localeCompare(b.date || '') || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  function mergeDaily(b, l, r) {
+    if (!l || !r) return l || r;
+    if (l.date !== r.date) return l.date > r.date ? l : r;
+    return { ...r, ...l, done: { ...r.done, ...l.done }, play: Math.max(l.play || 0, r.play || 0) };
+  }
+  function merge(b, l, r) {
+    if (M.same(l, b)) return r;
+    if (M.same(r, b)) return l;
+    const m = M.map(b, l, r);
+    m.spend = M.list(b.spend, l.spend, r.spend, byId);
+    m.incomes = M.list(b.incomes, l.incomes, r.incomes, byId);
+    m.bills = M.list(b.bills, l.bills, r.bills, byId);
+    m.log = M.map(b.log, l.log, r.log);
+    m.owned = M.set(b.owned, l.owned, r.owned); m.deco = M.set(b.deco, l.deco, r.deco);
+    for (const k of ['seeds', 'love']) m[k] = Math.max(0, (l[k] || 0) + (r[k] || 0) - (b[k] || 0));
+    for (const k of ['best', 'high']) m[k] = Math.max(l[k] || 0, r[k] || 0);
+    m.daily = M.same(l.daily, b.daily) ? r.daily : M.same(r.daily, b.daily) ? l.daily : mergeDaily(b.daily, l.daily, r.daily);
+    if (!m.daily) delete m.daily;
+    // Periode baru diisi di dua perangkat: saldonya diisi ulang, bukan ditambah, jadi pakai satu saja.
+    const reset = l.payday !== b.payday && r.payday !== b.payday, anchor = s => s.balance - flow(s);
+    m.balance = (reset ? anchor(l) : anchor(l) + anchor(r) - anchor(b)) + flow(m);
+    return toDoc(m);
+  }
+  // Pertama kali masuk dan dua-duanya sudah berisi: riwayat digabung, sisanya ikut yang dipilih (main).
+  function combine(main, other) {
+    const m = { ...main };
+    m.spend = M.list([], main.spend, other.spend, byId); m.incomes = M.list([], main.incomes, other.incomes, byId);
+    m.log = M.map({}, main.log, other.log); m.owned = M.set([], main.owned, other.owned);
+    for (const k of ['seeds', 'love', 'best', 'high']) m[k] = Math.max(main[k] || 0, other[k] || 0);
+    return toDoc(m);
+  }
+  const api = { newId, toDoc, fromDoc, merge, combine, addSpend, editSpend, removeSpend, byDay, sanitize, toBackup, fromBackup, toCSV };
   if (typeof module !== 'undefined') module.exports = api; else root.Data = api;
 })(this);

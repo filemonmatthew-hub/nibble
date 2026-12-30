@@ -9,7 +9,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/** Shows the bundled web app. No internet permission: every file comes from the APK. */
+/** Shows the bundled web app. Every file comes from the APK; the network is only used for the optional login and sync. */
 public class MainActivity extends Activity {
     private static final String HOST = "nibble.app";
     private WebView web;
@@ -17,12 +17,32 @@ public class MainActivity extends Activity {
     private String saveName, saveContent;
     private ValueCallback<Uri[]> picker;
 
+    private static final String LOGIN = "https://tozapthygvqcebepanel.supabase.co/auth/v1/authorize?";
+    private String loginResult;
+
+    /** Keeps the link Google login came back with until the page asks for it. */
+    private synchronized String login(String next) { String old = loginResult; loginResult = next; return old; }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getData() == null) return;
+        login(intent.getDataString());
+        web.evaluateJavascript("window.akunKembali&&akunKembali()", null);
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state == null && getIntent().getData() != null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0)
+            login(getIntent().getDataString());
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.addJavascriptInterface(new Object() {
+            /** Google refuses to sign in inside a WebView, so the login page opens in the browser. */
+            @JavascriptInterface public void openLogin(String url) {
+                if (url.startsWith(LOGIN)) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+            @JavascriptInterface public String takeLogin() { return login(null); }
             @JavascriptInterface public void setReminder(int hour, int minute) {
                 Reminder.save(MainActivity.this, hour, minute);
                 Reminder.schedule(MainActivity.this);
